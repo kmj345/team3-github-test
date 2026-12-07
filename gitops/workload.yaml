@@ -16,11 +16,11 @@ spec:
         app: team3-github-test
         app.kubernetes.io/part-of: team3-github-test
       annotations:
-        source-revision: "d08edd38beab01b2ba08c55cfbe044dc4fa1f1f4"
+        source-revision: "bae74028e5a02edf8cf4925f9e6f88b876b4fc04"
     spec:
       containers:
         - name: app
-          image: "ghcr.io/kmj345/team3-github-test@sha256:94d4b111179f7a27d0405a21e0eabe8cb99a758eaf36e8304316e5b1e1d3b6ff"
+          image: "ghcr.io/kmj345/team3-github-test@sha256:c25b7abdcdf8eb91a339ab192ea07cb8fad649652fedb8ad65b885e40d512f6e"
           ports:
             - containerPort: 8080
           readinessProbe:
