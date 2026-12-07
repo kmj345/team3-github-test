@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: team3-github-test
+  namespace: team3
+  labels:
+    app.kubernetes.io/part-of: team3-github-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: team3-github-test
+  template:
+    metadata:
+      labels:
+        app: team3-github-test
+        app.kubernetes.io/part-of: team3-github-test
+      annotations:
+        source-revision: "__REVISION__"
+    spec:
+      containers:
+        - name: app
+          image: "__IMAGE__"
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
