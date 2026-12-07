@@ -1,6 +1,6 @@
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-VERSION = "v1"
+VERSION = "v2"
 
 
 def get_message():
